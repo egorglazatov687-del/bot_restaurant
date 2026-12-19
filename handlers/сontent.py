@@ -3,7 +3,7 @@ from pathlib import Path
 # Добавляем родительскую директорию в путь поиска модулей
 sys.path.append(str(Path(__file__).parent.parent))
 from vkbottle.bot import Bot, Message
-import text
+import text as text
 
 
 

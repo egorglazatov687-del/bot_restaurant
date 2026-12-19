@@ -10,24 +10,29 @@ def get_menu_now():
     keyboard = Keyboard(one_time=False, inline=False)
 
     keyboard.add(
-        Text('начать'),
-        color = KeyboardButtonColor.POSITIVE 
+        Text('начать',
+        payload={"action": "start"}),
+        color = KeyboardButtonColor.POSITIVE
     )
 
     keyboard.add(
-        Text('помощь'),
+        Text('помощь',
+        payload={"action": "help"}),
         color = KeyboardButtonColor.NEGATIVE 
     )
 
     keyboard.row()
 
+# второй ряд
     keyboard.add(
-        Text('правила'),
+        Text('команды',
+        payload={"action": "commands"}),
         color = KeyboardButtonColor.POSITIVE 
     )
 
     keyboard.add(
-        Text('меню'),
+        Text('меню',
+        payload={"action": "menu"}),
         color = KeyboardButtonColor.POSITIVE 
     )
     return keyboard.get_json()

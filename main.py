@@ -22,8 +22,8 @@ async def main():
     # Регистрируем все обработчики ВАЖНО- СВЕРХУ ВНИЗ
     # await key_menu.register_handlers(bot)
     await keyboard_menu.register_handlers(bot)
-    await сontent.register_handlers(bot)
     await start.register_handlers(bot)
+    await сontent.register_handlers(bot)
     await echo.register_handlers(bot)
     
     # await content.register_handlers(bot)

@@ -3,7 +3,7 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).parent.parent))
 from vkbottle.bot import Bot, Message
 from vkbottle import EMPTY_KEYBOARD
-import text
+import text as text
 
 
 async def register_handlers(bot: Bot):
@@ -15,11 +15,11 @@ async def register_handlers(bot: Bot):
         # Приводим текст к нижнему регистру и убираем пробелы по краям
         text = (message.text or "").lower().strip()
 
+
         # Проверяем, не приветствие ли это
-        if text in ['текс', 'кскк', 'ррр']:
-            await message.answer('gkgh')
-            return
-        elif text in 'начать':
+        
+        
+        if text in 'начать':
             await message.answer('запущен')
             return
         # Если это не приветствие — отвечаем «не понял»

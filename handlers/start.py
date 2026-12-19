@@ -3,7 +3,8 @@ from pathlib import Path
 # Добавляем родительскую директорию в путь поиска модулей
 sys.path.append(str(Path(__file__).parent.parent))
 from vkbottle.bot import Bot, Message
-import text
+from text import hello, bot_list, commands, menu, help, guide
+
 
 BAD_WORDS = {'спам', 'реклама', 'оскорбления'}
 
@@ -34,3 +35,28 @@ async def register_handlers(bot: Bot):
 
         # logger.info(f"Пользователь {message.from_id} запросил свой ID")
         # await message.answer(bot_text.ID_MESSAGE.format(user_id=message.from_id))
+        
+    @bot.on.message(text=hello)
+    async def hello_handler(message: Message):
+        await message.answer(bot_list)
+    
+    
+    @bot.on.message(text='list')
+    async def list_handler(message: Message):
+        await message.answer(commands)
+    
+    
+    @bot.on.message(text='menu')
+    async def menu_handler(message: Message):
+        await message.answer(menu)
+    
+    
+    @bot.on.message(text='help')
+    async def help_handler(message: Message):
+        await message.answer(help)           
+   
+    
+    @bot.on.message(text='guide')
+    async def guide_handler(message: Message):
+        await message.answer(guide)           
+    
